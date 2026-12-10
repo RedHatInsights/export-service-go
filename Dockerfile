@@ -1,7 +1,7 @@
 ################################
 # STEP 1 build executable binary
 ################################
-FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:32ec67b9a459fc53c73a08a8a43ac4e63be36570e8a6183506da93d1eb74a5ee AS builder
+FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:b996c191ce5119fa29442d1d7b57ef1ad044c1c48773fa9b996ae750dd4a0516 AS builder
 
 USER 0
 
@@ -36,7 +36,7 @@ RUN GO111MODULE=on go build -ldflags "-w -s" -o export-service cmd/export-servic
 ############################
 # STEP 2 build a small image
 ############################
-FROM registry.access.redhat.com/hi/go:latest-fips@sha256:8535aedce50e370dce851afcdd8c70b994a7ecbbce71c322ac392ba7ab6e2b6d
+FROM registry.access.redhat.com/hi/go:latest-fips@sha256:02a4cccebf0a34874c4392e9bfed31c3f24587a2f0767d9c4c199f31d4a8ca1e
 
 WORKDIR /
 
